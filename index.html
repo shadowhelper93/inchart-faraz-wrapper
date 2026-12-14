@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inchart — Faraz Chart Wrapper</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar__brand">Inchart</div>
+      <div class="topbar__status" id="connection-status">
+        <span class="status-dot status-dot--idle" id="status-dot"></span>
+        <span id="status-text">Idle</span>
+      </div>
+      <div class="topbar__actions">
+        <button id="btn-reload" class="btn" title="Reload chart iframe">Reload</button>
+        <button id="btn-auth" class="btn" title="Auth / session status">Auth</button>
+      </div>
+    </header>
+
+    <div class="app__body">
+      <!-- Left panel: symbols list -->
+      <aside class="panel panel--left">
+        <div class="panel__header">
+          <h2>Symbols</h2>
+          <input type="search" id="symbol-search" class="input" placeholder="Filter…" />
+        </div>
+        <ul id="symbol-list" class="symbol-list"></ul>
+      </aside>
+
+      <!-- Center: iframe container -->
+      <main class="chart-area">
+        <div id="iframe-container" class="iframe-container">
+          <!-- Iframe injected by modules/chart/iframe-manager.js -->
+        </div>
+        <div id="chart-overlay" class="chart-overlay hidden">
+          <div class="chart-overlay__spinner"></div>
+          <p id="chart-overlay-text">Loading chart…</p>
+        </div>
+      </main>
+
+      <!-- Right panel: details / info -->
+      <aside class="panel panel--right">
+        <div class="panel__header"><h2>Details</h2></div>
+        <div id="symbol-details" class="symbol-details">
+          <p class="muted">Select a symbol to view details.</p>
+        </div>
+        <div class="panel__section">
+          <h3>Session</h3>
+          <div id="auth-status-panel" class="auth-panel">
+            <p class="muted">Checking…</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Auth modal (manual login fallback) -->
+  <div id="auth-modal" class="modal hidden">
+    <div class="modal__content">
+      <h2>Faraz Chart Authentication</h2>
+      <p class="muted">
+        If the chart iframe shows a login page, sign in directly inside the iframe.
+        Session cookies are shared automatically once you're authenticated.
+      </p>
+      <div id="auth-instructions" class="auth-instructions"></div>
+      <div class="modal__actions">
+        <button id="btn-auth-close" class="btn">Close</button>
+        <button id="btn-auth-retry" class="btn btn--primary">Retry injection</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
